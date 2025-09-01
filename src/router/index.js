@@ -70,7 +70,7 @@ const router = createRouter({
 })
 
 const route_without_login = ['Login']
-const route_with_login = ['Dashboard', 'Product', 'Cart']
+const route_with_login = ['Dashboard', 'Product', 'Cart', 'Product-Category']
 
 router.beforeEach(async (to, from) => {
   const store = useStore() // null
@@ -94,9 +94,12 @@ router.beforeEach(async (to, from) => {
     store.commit('refreshProfile', null)
   }
 
+  //before login logic
   if (!store.state.profile && route_with_login.includes(to.name)) {
+    localStorage.setItem('intendedRoute', to.fullPath)
     return { name: 'Login' }
   }
+  
   if (store.state.profile) {
     if (to.name === 'Login') {
       return { name: 'Dashboard' }

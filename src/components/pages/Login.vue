@@ -108,10 +108,17 @@ const login = async () => {
 
     localStorage.setItem('refreshToken', res.data.refreshToken)
     store.commit('refreshProfile', res.data)
-    console.log('Profile after login:', profile.value)
-    router.replace({ name: 'Dashboard' })
+    // console.log('Profile after login:', profile.value)
+
+    // Redirect to intended route if set, otherwise to dashboard
+    const intendedRoute = localStorage.getItem('intendedRoute')
+    if (intendedRoute) {
+      localStorage.removeItem('intendedRoute')
+      router.replace(intendedRoute)
+    } else {
+      router.replace({ name: 'Dashboard' })
+    }
   } catch (error) {
-    message.value = error.response.data.message
     console.error(error.message)
   }
 }
